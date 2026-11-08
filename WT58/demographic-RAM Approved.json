@@ -1,0 +1,90 @@
+{
+  "version": [
+    1,
+    0
+  ],
+  "gameVersion": "0.14.3.0",
+  "gameVersionFull": "0.14.3.0 beta staging-3348",
+  "type": "Eco.Gameplay.Civics.Demographics.Demographic",
+  "name": "RAM Approved",
+  "reference": false,
+  "description": "Tracks the Custom Stat //AppliedRoadworker// for use by the Roadworker Automated Management law.",
+  "properties": {
+    "BackupOwner": {
+      "type": "Eco.Gameplay.Civics.Demographics.Demographic",
+      "name": "Everyone",
+      "reference": true
+    },
+    "Conditions": [
+      {
+        "type": "Eco.Gameplay.Civics.GameValues.Values.TitleRequirements",
+        "properties": {
+          "Titles": {
+            "type": "GamePickerList",
+            "mustDeriveType": {
+              "type": "Type",
+              "value": "Eco.Gameplay.Civics.Titles.Title"
+            },
+            "requiredTag": null,
+            "internalDescription": "<link=\"view:1610:51349171\"><icon name=\"AppointedTitle\" type=\"\"><style=\"Government\">Roadworker Denylist</style></icon></link>",
+            "entries": [
+              {
+                "type": "Eco.Gameplay.Civics.Titles.AppointedTitle",
+                "name": "Roadworker Denylist",
+                "reference": true
+              }
+            ]
+          },
+          "Citizen": {
+            "type": "GameValueContext",
+            "_name": "Citizen",
+            "markedUpName": "<icon name=\"User\" type=\"\">Citizen</icon>",
+            "contextDescription": "<i>The citizen being checked for this demographic.</i>"
+          },
+          "Requirements": "HasNone"
+        }
+      },
+      {
+        "type": "Eco.Gameplay.Civics.GameValues.Compare",
+        "properties": {
+          "Left": {
+            "type": "Eco.Gameplay.Civics.GameValues.Values.Stats.CustomStatQuery",
+            "properties": {
+              "CustomStatName": "AppliedRoadworker",
+              "Settlement": {
+                "type": "GameValueWrapper",
+                "value": {
+                  "type": "Eco.Gameplay.Settlements.Settlement",
+                  "name": "The Federation of White Tiger",
+                  "reference": true
+                }
+              },
+              "TimeRangeInHours": {
+                "type": "GameValueWrapper",
+                "value": 0.0
+              },
+              "TimeRangeType": "CurrentTimeBlock",
+              "RestrictCountToCitizen": null
+            }
+          },
+          "Comparison": "GreaterThan",
+          "Right": {
+            "type": "GameValueWrapper",
+            "value": 0.0
+          }
+        }
+      }
+    ],
+    "Wages": {
+      "type": "Eco.Gameplay.Economy.Jobs.RecurringTransferDefinition",
+      "reference": false,
+      "properties": {
+        "Currency": null,
+        "AmountPerHour": null,
+        "PaymentType": "OnlineAndOfflineHours"
+      }
+    },
+    "WagesSourceBankAccount": null,
+    "State": "Active"
+  }
+}
